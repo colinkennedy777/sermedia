@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SER Media — We Build Your Digital Presence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #5BB8F5;
+      --blue-dark: #3AA4E8;
+      --blue-light: #EAF5FE;
+      --dark: #1A1A2E;
+      --dark-2: #0D1117;
+      --gray: #6B7280;
+      --light-gray: #F8F9FA;
+      --white: #FFFFFF;
+      --border: #E5E7EB;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 12px 40px rgba(91,184,245,0.2);
+      --radius: 8px;
+      --transition: 0.3s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===================== UTILITIES ===================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+
+    .section-title span {
+      color: var(--blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(91,184,245,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* ===================== FADE-IN ANIMATION ===================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+    .fade-up.delay-5 { transition-delay: 0.5s; }
+    .fade-up.delay-6 { transition-delay: 0.6s; }
+
+    /* ===================== NAVIGATION ===================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+
+    .logo-ser {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-media {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--blue);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links .btn {
+      padding: 10px 22px;
+      font-size: 14px;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--dark);
+      transition: var(--transition);
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--white);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      text-decoration: none;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+
+    .mobile-nav a:hover { color: var(--blue); }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      padding: 120px 0 80px;
+    }
+
+    /* Geometric grid pattern */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(91,184,245,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91,184,245,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Gradient orb */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(91,184,245,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-light);
+      border: 1px solid rgba(91,184,245,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .hero-headline {
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--dark);
+      margin-bottom: 28px;
+    }
+
+    .hero-headline .accent {
+      color: var(--blue);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--gray);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      animation: bounce 2.5s infinite;
+    }
+
+    .hero-scroll .arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===================== ABOUT ===================== */
+    #about {
+      padding: 120px 0;
+      background: var(--light-gray);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text .section-title {
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-text p:last-of-type {
+      margin-bottom: 36px;
+    }
+
+    .value-props {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .value-prop {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .vp-icon {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .vp-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .vp-text p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num span {
+      color: var(--blue);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 0.5px;
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--blue);
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    /* ===================== SERVICES ===================== */
+    #services {
+      padding: 120px 0;
+      background: var(--white);
+    }
+
+    .services-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 72px;
+    }
+
+    .services-header .section-title {
+      margin-bottom: 16px;
+    }
+
+    .services-header p {
+      color: var(--gray);
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px 44px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--blue-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-6px);
+      border-color: rgba(91,184,245,0.2);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 28px;
+    }
+
+    .service-card h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .service-card > p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .service-list li::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%235BB8F5'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: 12px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ===================== WORK ===================== */
+    #work {
+      padding: 120px 0;
+      background: var(--light-gray);
+    }
+
+    .work-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+      box-shadow: var(--shadow);
+    }
+
+    .project-card .thumbnail {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .thumbnail {
+      transform: scale(1.06);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,46,0.92) 0%, rgba(26,26,46,0.3) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .project-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    /* Gradient placeholders for each card */
+    .thumb-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .thumb-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .thumb-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .thumb-6 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+
+    /* ===================== CONTACT ===================== */
+    #contact {
+      padding: 120px 0;
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info .section-title {
+      margin-bottom: 20px;
+    }
+
+    .contact-info > p {
+      color: var(--gray);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-item-text span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2px;
+    }
+
+    .contact-item-text a,
+    .contact-item-text p {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-item-text a:hover { color: var(--blue); }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      background: var(--light-gray);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .social-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(91,184,245,0.3);
+    }
+
+    .contact-form {
+      background: var(--light-gray);
+      border-radius: 16px;
+      padding: 48px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--dark);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--dark);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(91,184,245,0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #9CA3AF;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--dark-2);
+      padding: 64px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 20px;
+      display: inline-flex;
+    }
+
+    .footer-brand .logo-ser { color: var(--white); }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--blue); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-bottom p a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { padding: 100px 0 60px; }
+      .hero-headline { letter-spacing: -1px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .stat-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+
+      .work-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .work-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .contact-form { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <span class="logo-ser">SER</span>
+        <span class="logo-media">MEDIA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact" class="btn btn-primary">Let's Talk</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#work" class="mobile-link">Work</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge fade-up">
+          <span class="dot"></span>
+          Now Accepting New Clients
+        </div>
+        <h1 class="hero-headline fade-up delay-1">
+          We Build Your
+          <span class="accent">Digital Presence.</span>
+        </h1>
+        <p class="hero-sub fade-up delay-2">
+          SER Media is a full-service digital agency specializing in social media management and website design — helping brands grow, connect, and convert online.
+        </p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#contact" class="btn btn-primary">
+            Let's Work Together
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#work" class="btn btn-outline">View Our Work</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="section-label fade-up">About SER Media</span>
+          <h2 class="section-title fade-up delay-1">Built to grow <span>modern brands.</span></h2>
+          <p class="fade-up delay-2">
+            SER Media is a boutique digital agency founded on one belief: every brand deserves a powerful online presence. We combine strategic thinking with sharp design to deliver results that actually move the needle.
+          </p>
+          <p class="fade-up delay-2">
+            Whether you need a stunning new website or a social media strategy that builds real community, we're the team that makes it happen — fast, clean, and without the agency fluff.
+          </p>
+          <a href="#services" class="btn btn-primary fade-up delay-3">Explore Our Services</a>
+        </div>
+        <div class="about-visual fade-up delay-2">
+          <div class="about-card">
+            <div class="stat-grid">
+              <div class="stat-item">
+                <div class="stat-num">50<span>+</span></div>
+                <div class="stat-label">Projects Delivered</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">98<span>%</span></div>
+                <div class="stat-label">Client Satisfaction</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">3<span>x</span></div>
+                <div class="stat-label">Avg. Engagement Lift</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">2<span>+</span></div>
+                <div class="stat-label">Years of Excellence</div>
+              </div>
+            </div>
+          </div>
+          <div class="value-props" style="margin-top:32px;">
+            <div class="value-prop fade-up delay-3">
+              <div class="vp-icon">🎯</div>
+              <div class="vp-text">
+                <h4>Strategy First</h4>
+                <p>Every project starts with understanding your goals — then we build backward from results.</p>
+              </div>
+            </div>
+            <div class="value-prop fade-up delay-4">
+              <div class="vp-icon">⚡</div>
+              <div class="vp-text">
+                <h4>Fast Turnaround</h4>
+                <p>We move with urgency without sacrificing quality. Most projects launch in weeks, not months.</p>
+              </div>
+            </div>
+            <div class="value-prop fade-up delay-5">
+              <div class="vp-icon">📈</div>
+              <div class="vp-text">
+                <h4>Measurable Results</h4>
+                <p>We track what matters and optimize constantly. You'll always know exactly what's working.</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-accent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-label fade-up">What We Do</span>
+        <h2 class="section-title fade-up delay-1">Two services. <span>Endless impact.</span></h2>
+        <p class="fade-up delay-2">We focus on two things and do them exceptionally well — so you get depth of expertise, not a jack-of-all-trades.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up delay-1">
+          <div class="service-icon">📱</div>
+          <h3>Social Media Management</h3>
+          <p>We take over your social channels and turn them into growth engines. From content creation to community management, we handle everything — so you can focus on running your business.</p>
+          <ul class="service-list">
+            <li>Custom content strategy & calendar</li>
+            <li>Professional graphic & video creation</li>
+            <li>Daily posting & community management</li>
+            <li>Influencer & partnership outreach</li>
+            <li>Monthly analytics & performance reports</li>
+            <li>Paid social ad management</li>
+          </ul>
+        </div>
+        <div class="service-card fade-up delay-2">
+          <div class="service-icon">🖥️</div>
+          <h3>Website Design</h3>
+          <p>We design and build websites that make visitors stop scrolling. Fast, responsive, and conversion-optimized — your site will work as hard as you do, 24/7.</p>
+          <ul class="service-list">
+            <li>Custom UI/UX design tailored to your brand</li>
+            <li>Mobile-first responsive development</li>
+            <li>SEO-optimized structure & content</li>
+            <li>E-commerce & booking integrations</li>
+            <li>Performance optimization (Core Web Vitals)</li>
+            <li>Ongoing maintenance & support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORK ===================== -->
+  <section id="work">
+    <div class="container">
+      <div class="work-header">
+        <div>
+          <span class="section-label fade-up">Our Work</span>
+          <h2 class="section-title fade-up delay-1">Projects we're <span>proud of.</span></h2>
+        </div>
+        <a href="#contact" class="btn btn-outline fade-up delay-2">Start Your Project</a>
+      </div>
+      <div class="work-grid">
+        <div class="project-card fade-up delay-1">
+          <div class="thumbnail thumb-1"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Social Media</div>
+            <div class="project-name">Elevate Fitness Brand</div>
+          </div>
+        </div>
+        <div class="project-card fade-up delay-2">
+          <div class="thumbnail thumb-2"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Website Design</div>
+            <div class="project-name">Luna Beauty Co.</div>
+          </div>
+        </div>
+        <div class="project-card fade-up delay-3">
+          <div class="thumbnail thumb-3"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Social Media</div>
+            <div class="project-name">Vertex Tech Startup</div>
+          </div>
+        </div>
+        <div class="project-card fade-up delay-4">
+          <div class="thumbnail thumb-4"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Website Design</div>
+            <div class="project-name">Greenleaf Restaurant</div>
+          </div>
+        </div>
+        <div class="project-card fade-up delay-5">
+          <div class="thumbnail thumb-5"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Social Media</div>
+            <div class="project-name">Nova Apparel</div>
+          </div>
+        </div>
+        <div class="project-card fade-up delay-6">
+          <div class="thumbnail thumb-6"></div>
+          <div class="project-overlay">
+            <div class="project-tag">Website Design</div>
+            <div class="project-name">Apex Consulting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label fade-up">Get In Touch</span>
+          <h2 class="section-title fade-up delay-1">Ready to grow <span>your brand?</span></h2>
+          <p class="fade-up delay-2">
+            We'd love to hear about your project. Drop us a message and we'll get back to you within 24 hours with a plan to move forward.
+          </p>
+          <div class="contact-details fade-up delay-3">
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div class="contact-item-text">
+                <span>Email</span>
+                <a href="mailto:hello@sermedia.co">hello@sermedia.co</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <span>Based In</span>
+                <p>Available Worldwide, Remotely</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">⏱️</div>
+              <div class="contact-item-text">
+                <span>Response Time</span>
+                <p>Within 24 hours</p>
+              </div>
+            </div>
+          </div>
+          <div class="social-links fade-up delay-4">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter / X">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.15a8.16 8.16 0 004.77 1.52V7.22a4.85 4.85 0 01-1-.53z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form fade-up delay-2">
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service</label>
+              <input type="text" id="service" name="service" placeholder="Social Media, Website Design, or Both" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us about your project and goals..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+          <div id="formSuccess" style="display:none; text-align:center; padding:40px 0;">
+            <div style="font-size:48px; margin-bottom:16px;">✅</div>
+            <h3 style="font-size:22px; font-weight:800; color:var(--dark); margin-bottom:8px;">Message Sent!</h3>
+            <p style="color:var(--gray);">We'll be in touch within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-ser">SER</span>
+            <span class="logo-media">MEDIA</span>
+          </a>
+          <p>We build bold digital presences for brands that want to stand out. Social media management and website design, done right.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Social Media Management</a></li>
+            <li><a href="#services">Website Design</a></li>
+            <li><a href="#contact">Custom Projects</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SER Media. All rights reserved.</p>
+        <p>Designed &amp; Built by <a href="#">SER Media</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    // ---- Navbar scroll effect ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Hamburger / mobile nav ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Intersection Observer for fade-up ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    // Trigger hero items immediately on load
+    document.querySelectorAll('#hero .fade-up').forEach(el => {
+      el.classList.add('visible');
+    });
+
+    // Observe everything else
+    document.querySelectorAll('.fade-up:not(#hero .fade-up)').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ---- Contact form ----
+    const form = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      // Simulate submission
+      setTimeout(() => {
+        form.style.display = 'none';
+        formSuccess.style.display = 'block';
+      }, 1200);
+    });
+
+    // ---- Smooth scroll for anchor links ----
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
