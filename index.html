@@ -295,10 +295,205 @@
       pointer-events: none;
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 1;
-      max-width: 800px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 64px;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 640px;
+    }
+
+    /* ---- Phone Mockup ---- */
+    .hero-phone {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .phone-frame {
+      width: 260px;
+      height: 520px;
+      background: #111;
+      border-radius: 44px;
+      padding: 10px;
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.25),
+        0 0 0 1px rgba(255,255,255,0.08),
+        inset 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative;
+      animation: phoneFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes phoneFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .phone-island {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 26px;
+      background: #111;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Instagram UI inside phone */
+    .ig-header {
+      padding: 52px 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .ig-username {
+      font-size: 13px;
+      font-weight: 700;
+      color: #262626;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .ig-icons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .ig-icons svg {
+      width: 20px;
+      height: 20px;
+      color: #262626;
+    }
+
+    .ig-profile {
+      padding: 14px 14px 10px;
+    }
+
+    .ig-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .ig-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .ig-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ig-avatar-inner img {
+      width: calc(100% - 4px);
+      height: calc(100% - 4px);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .ig-stats {
+      display: flex;
+      gap: 14px;
+    }
+
+    .ig-stat {
+      text-align: center;
+    }
+
+    .ig-stat-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #262626;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.2;
+    }
+
+    .ig-stat-label {
+      font-size: 10px;
+      color: #8e8e8e;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .ig-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #262626;
+      font-family: -apple-system, sans-serif;
+      margin-bottom: 2px;
+    }
+
+    .ig-bio {
+      font-size: 10px;
+      color: #262626;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .ig-follow-btn {
+      width: 100%;
+      background: #0095f6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: -apple-system, sans-serif;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .ig-thumb {
+      aspect-ratio: 1;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-phone { display: none; }
     }
 
     .hero-badge {
@@ -995,24 +1190,82 @@
   <!-- ===================== HERO ===================== -->
   <section id="hero">
     <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge fade-up">
-          <span class="dot"></span>
-          Now Accepting New Clients
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge fade-up">
+            <span class="dot"></span>
+            Now Accepting New Clients
+          </div>
+          <h1 class="hero-headline fade-up delay-1">
+            We Build Your
+            <span class="accent">Digital Presence.</span>
+          </h1>
+          <p class="hero-sub fade-up delay-2">
+            SER Media is a full-service digital agency specializing in social media management and website design — helping brands grow, connect, and convert online.
+          </p>
+          <div class="hero-actions fade-up delay-3">
+            <a href="#contact" class="btn btn-primary">
+              Let's Work Together
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#work" class="btn btn-outline">View Our Work</a>
+          </div>
         </div>
-        <h1 class="hero-headline fade-up delay-1">
-          We Build Your
-          <span class="accent">Digital Presence.</span>
-        </h1>
-        <p class="hero-sub fade-up delay-2">
-          SER Media is a full-service digital agency specializing in social media management and website design — helping brands grow, connect, and convert online.
-        </p>
-        <div class="hero-actions fade-up delay-3">
-          <a href="#contact" class="btn btn-primary">
-            Let's Work Together
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="#work" class="btn btn-outline">View Our Work</a>
+
+        <!-- Phone Mockup -->
+        <div class="hero-phone fade-up delay-2">
+          <div class="phone-frame">
+            <div class="phone-island"></div>
+            <div class="phone-screen">
+              <!-- Instagram-style header -->
+              <div class="ig-header">
+                <span class="ig-username">colinkennedyportfolio</span>
+                <div class="ig-icons">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </div>
+              </div>
+              <!-- Profile section -->
+              <div class="ig-profile">
+                <div class="ig-avatar-row">
+                  <div class="ig-avatar">
+                    <div class="ig-avatar-inner">
+                      <img src="https://picsum.photos/seed/colin/120/120" alt="Profile" />
+                    </div>
+                  </div>
+                  <div class="ig-stats">
+                    <div class="ig-stat">
+                      <span class="ig-stat-num">48</span>
+                      <span class="ig-stat-label">posts</span>
+                    </div>
+                    <div class="ig-stat">
+                      <span class="ig-stat-num">1.2K</span>
+                      <span class="ig-stat-label">followers</span>
+                    </div>
+                    <div class="ig-stat">
+                      <span class="ig-stat-num">312</span>
+                      <span class="ig-stat-label">following</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ig-name">Colin Kennedy</div>
+                <div class="ig-bio">📸 Media & Content Creator<br>🌐 SER Media — Digital Agency<br>✉️ hello@sermedia.co</div>
+                <button class="ig-follow-btn">Follow</button>
+              </div>
+              <!-- Post grid -->
+              <div class="ig-grid">
+                <img class="ig-thumb" src="https://picsum.photos/seed/p1/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p2/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p3/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p4/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p5/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p6/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p7/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p8/200/200" alt="post" />
+                <img class="ig-thumb" src="https://picsum.photos/seed/p9/200/200" alt="post" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1137,42 +1390,42 @@
       </div>
       <div class="work-grid">
         <div class="project-card fade-up delay-1">
-          <div class="thumbnail thumb-1"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/fit1/600/450" alt="Elevate Fitness Brand" />
           <div class="project-overlay">
             <div class="project-tag">Social Media</div>
             <div class="project-name">Elevate Fitness Brand</div>
           </div>
         </div>
         <div class="project-card fade-up delay-2">
-          <div class="thumbnail thumb-2"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/beauty2/600/450" alt="Luna Beauty Co." />
           <div class="project-overlay">
             <div class="project-tag">Website Design</div>
             <div class="project-name">Luna Beauty Co.</div>
           </div>
         </div>
         <div class="project-card fade-up delay-3">
-          <div class="thumbnail thumb-3"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/tech3/600/450" alt="Vertex Tech Startup" />
           <div class="project-overlay">
             <div class="project-tag">Social Media</div>
             <div class="project-name">Vertex Tech Startup</div>
           </div>
         </div>
         <div class="project-card fade-up delay-4">
-          <div class="thumbnail thumb-4"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/food4/600/450" alt="Greenleaf Restaurant" />
           <div class="project-overlay">
             <div class="project-tag">Website Design</div>
             <div class="project-name">Greenleaf Restaurant</div>
           </div>
         </div>
         <div class="project-card fade-up delay-5">
-          <div class="thumbnail thumb-5"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/apparel5/600/450" alt="Nova Apparel" />
           <div class="project-overlay">
             <div class="project-tag">Social Media</div>
             <div class="project-name">Nova Apparel</div>
           </div>
         </div>
         <div class="project-card fade-up delay-6">
-          <div class="thumbnail thumb-6"></div>
+          <img class="thumbnail" src="https://picsum.photos/seed/consult6/600/450" alt="Apex Consulting" />
           <div class="project-overlay">
             <div class="project-tag">Website Design</div>
             <div class="project-name">Apex Consulting</div>
@@ -1216,16 +1469,13 @@
             </div>
           </div>
           <div class="social-links fade-up delay-4">
-            <a href="#" class="social-link" aria-label="Instagram">
+            <a href="https://www.instagram.com/colinkennedyportfolio/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
-            <a href="#" class="social-link" aria-label="Twitter / X">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
             </a>
-            <a href="#" class="social-link" aria-label="LinkedIn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="#" class="social-link" aria-label="TikTok">
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.15a8.16 8.16 0 004.77 1.52V7.22a4.85 4.85 0 01-1-.53z"/></svg>
             </a>
           </div>
